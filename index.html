@@ -852,6 +852,7 @@ render();
   <div id="sf-progress-wrap" style="position:fixed;top:0;left:0;right:0;height:5px;background:rgba(0,0,0,.08);z-index:10000;display:none">
     <div id="sf-progress-bar" style="height:100%;width:0;background:#c41230;transition:width .2s"></div>
   </div>
+  <button id="sf-top" type="button" aria-label="맨 위로" style="position:fixed;right:20px;bottom:96px;z-index:9999;width:44px;height:44px;border-radius:999px;background:#fff;color:#111827;border:1px solid #e5e7eb;font-size:18px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;display:none">↑</button>
   <button id="sf-resume" type="button" style="position:fixed;left:20px;bottom:20px;z-index:9999;background:#c41230;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:none">이어서 읽기</button>
   <div id="sf-progress-pct" style="position:fixed;top:10px;right:14px;z-index:10000;background:rgba(17,24,39,.85);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;display:none">0%</div>
 </section>
@@ -1003,6 +1004,11 @@ render();
       b.addEventListener('click',sendRating);
     });
   }
+  var topBtn=document.getElementById('sf-top');
+  topBtn.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+  window.addEventListener('scroll',function(){
+    topBtn.style.display=(window.scrollY>800)?'block':'none';
+  },{passive:true});
   paint();
 })();
 </script>
