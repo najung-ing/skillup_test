@@ -848,7 +848,6 @@ render();
   <button id="sf-float" type="button" style="position:fixed;right:20px;bottom:20px;z-index:9999;background:#111827;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:none;text-align:left">
     <span id="sf-float-main"><span style="color:#ff5a6e">★</span> 다 보셨나요? 별점·댓글 남기기</span>
     <span id="sf-float-sub" style="display:block;font-size:11px;font-weight:400;color:#d1d5db;margin-top:2px">평가나 댓글을 남기면 사라져요</span>
-    <span id="sf-float-close" title="잠깐 숨기기" style="position:absolute;top:-8px;right:-8px;background:#6b7280;color:#fff;border-radius:999px;width:20px;height:20px;line-height:20px;text-align:center;font-size:12px">×</span>
   </button>
   <div id="sf-progress-wrap" style="position:fixed;top:0;left:0;right:0;height:5px;background:rgba(0,0,0,.08);z-index:10000;display:none">
     <div id="sf-progress-bar" style="height:100%;width:0;background:#c41230;transition:width .2s"></div>
@@ -941,18 +940,11 @@ render();
       sub.textContent='평가나 댓글을 남기면 진짜 사라져요';
     }
   }
-  setTimeout(function(){setNag(1);},20000);
-  setTimeout(function(){setNag(2);},50000);
   window.addEventListener('scroll',function(){
     var h=document.documentElement;
     var depth=(h.scrollTop+h.clientHeight)/Math.max(h.scrollHeight,1);
-    if(depth>0.7)setNag(1);
-    if(depth>0.92)setNag(2);
+    if(depth>0.92)setNag(1);
   },{passive:true});
-  document.getElementById('sf-float-close').addEventListener('click',function(e){
-    e.stopPropagation();snoozed=true;paintFloat();
-    setTimeout(function(){snoozed=false;setNag(2);paintFloat();},30000);
-  });
   var origPaintFloat=paintFloat;
   paintFloat=function(){
     if(snoozed){floatBtn.style.display='none';return;}
