@@ -853,6 +853,7 @@ render();
   <div id="sf-progress-wrap" style="position:fixed;top:0;left:0;right:0;height:5px;background:rgba(0,0,0,.08);z-index:10000;display:none">
     <div id="sf-progress-bar" style="height:100%;width:0;background:#c41230;transition:width .2s"></div>
   </div>
+  <button id="sf-resume" type="button" style="position:fixed;left:20px;bottom:20px;z-index:9999;background:#c41230;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:none">이어서 읽기</button>
   <div id="sf-progress-pct" style="position:fixed;top:10px;right:14px;z-index:10000;background:rgba(17,24,39,.85);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;display:none">0%</div>
 </section>
 <script>
@@ -957,7 +958,7 @@ render();
     if(snoozed){floatBtn.style.display='none';return;}
     origPaintFloat();
   };
-  var PAGE_ID={'/wikisalestalk/':'wiki','/skillup_test/':'guide'}[location.pathname];
+  var PAGE_ID={'/wikisalestalk/':'wiki','/skillup_test/':'guide','/hicare/':'hicare','/hitele/':'hitele'}[location.pathname];
   function sendProgress(v){
     try{localStorage.setItem('salestalk-progress:'+location.pathname,String(v));}catch(e){}
     if(window.parent!==window&&PAGE_ID){
@@ -972,11 +973,23 @@ render();
   if(PAGE_ID){
     var maxDepth=0;
     try{maxDepth=parseInt(localStorage.getItem('salestalk-progress:'+location.pathname))||0;}catch(e){}
+    var savedScroll=0;
+    try{savedScroll=parseInt(localStorage.getItem('salestalk-scroll:'+location.pathname))||0;}catch(e){}
+    if(maxDepth>=100){maxDepth=0;savedScroll=0;sendProgress(0);
+      try{localStorage.removeItem('salestalk-scroll:'+location.pathname);}catch(e){}}
+    if(savedScroll>400&&maxDepth>0&&maxDepth<100){
+      var resumeBtn=document.getElementById('sf-resume');
+      resumeBtn.textContent='이전에 본 곳부터 이어서 읽기 ('+maxDepth+'%)';
+      resumeBtn.style.display='block';
+      resumeBtn.onclick=function(){window.scrollTo({top:savedScroll,behavior:'smooth'});resumeBtn.style.display='none';};
+      setTimeout(function(){resumeBtn.style.display='none';},15000);
+    }
     var onScroll=function(){
       var h=document.documentElement;
       var depth=Math.round((h.scrollTop+h.clientHeight)/Math.max(h.scrollHeight,1)*100);
       depth=Math.max(0,Math.min(100,depth));
       if(depth>maxDepth){maxDepth=depth;sendProgress(maxDepth);}
+      try{localStorage.setItem('salestalk-scroll:'+location.pathname,String(Math.round(h.scrollTop)));}catch(e){}
     };
     window.addEventListener('scroll',onScroll,{passive:true});
     onScroll();sendRating();
